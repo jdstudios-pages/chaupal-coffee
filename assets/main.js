@@ -110,7 +110,7 @@
       );
       window.location.href = 'mailto:hello@chaupalcoffee.in?subject=' + subject + '&body=' + body;
       var note = form.querySelector('.form-note');
-      if (note) note.textContent = 'Opening your mail app… if nothing happens, write to hello@chaupalcoffee.in';
+      if (note) note.textContent = 'This is a concept demo — the form does not send.';
     });
   }
 
@@ -119,3 +119,21 @@
     el.textContent = new Date().getFullYear();
   });
 })();
+
+/* ---------- concept demo: forms do not send ---------- */
+document.addEventListener('submit', function (e) {
+  var form = e.target;
+  if (!form || form.tagName !== 'FORM') return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  var note = form.querySelector('.concept-note');
+  if (!note) {
+    note = document.createElement('div');
+    note.className = 'concept-note';
+    note.setAttribute('role', 'status');
+    note.innerHTML = '<strong>This is a concept demo.</strong> The form is not connected and nothing is sent. ' +
+      'If you want a site like this for your business, <a href="https://jdstudios-pages.github.io/" target="_blank" rel="noopener">talk to JD Studios &#8599;</a>.';
+    form.appendChild(note);
+  }
+  note.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}, true);
